@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#03040c" />
+    <title>Maki · Level 21</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Background starfield/dust -->
+    <canvas id="stars" aria-hidden="true"></canvas>
+
+    <!-- Progress line across the top (revealed after entering) -->
+    <div id="progress" class="progress" aria-hidden="true">
+      <div id="progressFill" class="progress__fill"></div>
+    </div>
+
+    <!-- Toast host -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- =========================================================
+         SCENE 0 · LANDING (StrokeText hook -> ScrollReveal line)
+         ========================================================= -->
+    <section id="s0" class="scene is-active">
+      <!-- STATE 0: StrokeText wordmark that draws itself on -->
+      <div class="land land--hook" id="landHook">
+        <div class="stroke-wrap" id="strokeWrap">
+          <!-- SVG stroke text injected by JS (drawn + wipe-filled) -->
+        </div>
+        <p class="tap-prompt" id="tapPrompt">double tap to explore</p>
+      </div>
+
+      <!-- STATE 1: the role-flip line (ScrollReveal-style word reveal) -->
+      <div class="land land--reveal" id="landReveal">
+        <h2 class="reveal" id="revealText">
+          <span class="reveal__p">You always make everyone's birthday special.</span>
+          <span class="reveal__p reveal__p--big">Today, it's your turn.</span>
+        </h2>
+        <p class="tap-prompt tap-prompt--enter" id="enterPrompt">tap again to enter</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 1 · "I brought someone you may know" -> Krishna video
+         ========================================================= -->
+    <section id="s1" class="scene">
+      <div class="intro-line" id="s1Intro">
+        <p class="intro-line__text">I brought someone you may&nbsp;know…</p>
+      </div>
+
+      <div class="video-card" id="s1VideoCard">
+        <video
+          id="s1Video"
+          class="video-card__video"
+          src="./media/make_background_black.mp4"
+          loop
+          playsinline
+          webkit-playsinline
+          preload="auto"
+        ></video>
+        <button class="video-sound" id="s1Sound" aria-label="Unmute video" title="Unmute">
+          <svg class="video-sound__muted" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H2v6h4l5 4V5z" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+          <svg class="video-sound__on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H2v6h4l5 4V5z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+          </svg>
+        </button>
+      </div>
+      <button class="cta-btn" id="s1Continue">Now, from me… →</button>
+    </section>
+
+    <!-- =========================================================
+         SCENE 2 · Maki — photos rise up one by one, then a wish
+         ========================================================= -->
+    <section id="s2" class="scene scene--gallery">
+      <div class="gallery" id="s2Gallery">
+        <header class="gallery__head">
+          <p class="gallery__kicker" id="s2Kicker">For the birthday girl</p>
+          <h2 class="gallery__title" id="s2Title">Happy 21st, Maki</h2>
+        </header>
+        <div class="gallery__stage" id="s2Stage"><!-- photos injected by JS --></div>
+        <p class="gallery__wish" id="s2Wish"></p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 3 · Mai — photos rise up (VK's wishes, on his behalf)
+         ========================================================= -->
+    <section id="s3" class="scene scene--gallery">
+      <div class="gallery gallery--red" id="s3Gallery">
+        <header class="gallery__head">
+          <p class="gallery__kicker" id="s3Kicker">One more thing…</p>
+          <h2 class="gallery__title" id="s3Title">Wish Mai too, from me</h2>
+        </header>
+        <div class="gallery__stage" id="s3Stage"><!-- photos injected by JS --></div>
+        <p class="gallery__wish" id="s3Wish"></p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 4 · Finale — both sisters, side by side, one shared wish
+         ========================================================= -->
+    <section id="s4" class="scene scene--finale">
+      <div class="finale" id="s4Finale">
+        <div class="finale__frames" id="s4Frames">
+          <figure class="frame frame--blue" id="s4FrameA">
+            <div class="frame__img"></div>
+            <figcaption>Maki</figcaption>
+          </figure>
+          <figure class="frame frame--red" id="s4FrameB">
+            <div class="frame__img"></div>
+            <figcaption>Mai</figcaption>
+          </figure>
+        </div>
+        <div class="finale__words" id="s4Words"><!-- wish lines injected by JS --></div>
+        <button class="cta-btn finale__replay" id="s4Replay">Replay ↺</button>
+      </div>
+    </section>
+
+    <!-- Scene navigation: arrows + swipe (built once, reused by every scene) -->
+    <button id="navPrev" class="nav-arrow nav-arrow--prev" aria-label="Previous chapter">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 6l-6 6 6 6" />
+      </svg>
+    </button>
+    <button id="navNext" class="nav-arrow nav-arrow--next" aria-label="Next chapter">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 6l6 6-6 6" />
+      </svg>
+    </button>
+    <div id="navDots" class="nav-dots" aria-hidden="true"></div>
+
+    <!-- Libraries (CDN, no build step) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
